@@ -1,9 +1,9 @@
 /* abhishekindia.com — service worker (public site) */
-const VERSION = 'ai-v1';
+const VERSION = 'ai-v2';
 const CORE = [
   '/','/journal.html',
   '/nearpop.html','/uploadsure.html','/taxsavinglab.html','/couponboyz.html',
-  '/stock-sniper-pro.html','/mcx-payoff-tools.html',
+  '/stock-sniper-pro.html','/trading-payoff-tools.html','/stocks.html',
   '/crude.html','/gold.html','/silver.html','/usdinr.html',
   '/css/site.css','/manifest.json',
   '/img/maskable-512.png','/img/favicon.svg','/img/placeholder.svg'
