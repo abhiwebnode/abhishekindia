@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found | Abhishek</title>
+<meta name="description" content="This page doesn't exist. Go back to the homepage or see Abhishek's projects.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#16243d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Edu+TAS+Beginner:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+  .nf{min-height:60vh;display:flex;align-items:center;text-align:center;padding:64px 0}
+  .nf .code{font-family:Jost,sans-serif;font-size:clamp(72px,18vw,140px);font-weight:700;line-height:1;opacity:.15;margin:0}
+  .nf h1{margin:8px 0 12px}
+  .nf p{max-width:520px;margin:0 auto 24px}
+  .nf .btns{justify-content:center}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container nav-in">
+    <a href="/" class="brand"><img src="/img/logo-mark.webp" alt="AbhishekIndia" class="brand-logo"></a>
+    <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="/index.html#about">About</a>
+      <a href="/index.html#work">What I do</a>
+      <a href="/index.html#projects">Projects</a>
+      <a href="/journal.html">Journal</a>
+      <a href="/index.html#contact" class="nav-cta">Get in touch</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<main class="nf">
+  <div class="container">
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p>The page you're looking for doesn't exist or has moved. Try the homepage or browse my projects.</p>
+    <div class="btns">
+      <a href="/" class="btn btn-primary">Go to homepage</a>
+      <a href="/index.html#projects" class="btn btn-ghost">See projects</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">© <span id="yr"></span> Abhishek · Built from Delhi NCR · <a href="/">Home</a></div>
+</footer>
+<script>
+var burger=document.getElementById("burger"),links=document.getElementById("navLinks");
+if(burger){burger.addEventListener("click",function(){links.classList.toggle("open");});}
+var yr=document.getElementById("yr");if(yr)yr.textContent=new Date().getFullYear();
+var tg=document.getElementById("themeToggle");
+function setThemeIcon(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(tg)tg.textContent=d?"☀️":"🌙";}
+setThemeIcon();
+if(tg)tg.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var n=d?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("theme",n);}catch(e){}setThemeIcon();});
+</script>
+</body>
+</html>
