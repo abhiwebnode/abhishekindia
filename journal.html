@@ -104,6 +104,7 @@
 
 <div class="jr-wrap">
   <div class="container">
+    <div class="jr-filter" id="jrFilter" hidden>Showing entries tagged <strong id="jrFilterTag"></strong> <button class="jr-clear" id="jrClear">✕ Show all</button></div>
     <div class="jr-list" id="jrList">
       <p class="jr-status">Loading journal…</p>
     </div>
@@ -251,18 +252,61 @@
       var tags = (e.tags && e.tags.length)
         ? '<div class="jr-tags">' + e.tags.map(function(t){return '<span class="jr-tag">'+esc(t)+'</span>';}).join("") + '</div>'
         : '';
+      // A line break in the Sheet cell starts a new paragraph.
+      var paras = String(e.body==null?"":e.body).split(/\r?\n+/).filter(function(x){return x.trim();});
       return '<article class="jr-entry in">'
            +   '<div class="jr-date">'+esc(e.date)+'</div>'
            +   '<h2>'+esc(e.title)+'</h2>'
            +   tags
-           +   '<p>'+esc(e.body)+'</p>'
+           +   paras.map(function(x){return '<p>'+esc(x.trim())+'</p>';}).join("")
            + '</article>';
     }).join("");
+    enhance();
   }
   function useFallback(){
     var tpl = document.getElementById("jrFallback");
     box.innerHTML = tpl ? tpl.innerHTML : '<p class="jr-status">Couldn\u2019t load the journal right now.</p>';
+    enhance();
   }
+  // Long entries: show the first 2 paragraphs, rest behind "Read more".
+  // Tags: click one to show only entries with that tag.
+  var SHOW = 2;
+  var filterBar = document.getElementById("jrFilter"), filterTag = document.getElementById("jrFilterTag");
+  function enhance(){
+    Array.prototype.forEach.call(box.querySelectorAll(".jr-entry"), function(art){
+      var ps = art.querySelectorAll(":scope > p");
+      if(ps.length > SHOW + 1){
+        var more = document.createElement("div"); more.className = "jr-more";
+        for(var i=SHOW;i<ps.length;i++) more.appendChild(ps[i]);
+        art.appendChild(more);
+        var btn = document.createElement("button"); btn.className = "jr-toggle"; btn.type = "button";
+        btn.textContent = "Read more ↓"; btn.setAttribute("aria-expanded","false");
+        btn.addEventListener("click", function(){
+          var open = art.classList.toggle("open");
+          btn.textContent = open ? "Show less ↑" : "Read more ↓";
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        art.appendChild(btn);
+      }
+      Array.prototype.forEach.call(art.querySelectorAll(".jr-tag"), function(t){
+        var b = document.createElement("button"); b.type = "button"; b.className = "jr-tag";
+        b.textContent = t.textContent; b.title = "Show entries tagged " + t.textContent;
+        b.addEventListener("click", function(){ applyFilter(b.textContent); });
+        t.replaceWith(b);
+      });
+    });
+  }
+  function applyFilter(tag){
+    var key = tag ? tag.toLowerCase() : "";
+    Array.prototype.forEach.call(box.querySelectorAll(".jr-entry"), function(art){
+      var tags = Array.prototype.map.call(art.querySelectorAll(".jr-tag"), function(t){return t.textContent.toLowerCase();});
+      art.hidden = !!key && tags.indexOf(key) < 0;
+      Array.prototype.forEach.call(art.querySelectorAll(".jr-tag"), function(t){ t.classList.toggle("on", !!key && t.textContent.toLowerCase()===key); });
+    });
+    filterBar.hidden = !key; filterTag.textContent = tag || "";
+    if(key) filterBar.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  document.getElementById("jrClear").addEventListener("click", function(){ applyFilter(""); });
   fetch(JOURNAL_URL)
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(list){ render(Array.isArray(list)?list:[]); })

@@ -261,6 +261,17 @@
 
   @media (max-width:820px){.theme-toggle{margin:12px 22px;}}
   .jr-status{color:var(--body);font-family:var(--display);}
+  .jr-entry p+p{margin-top:12px;}
+  button.jr-tag{cursor:pointer;}
+  button.jr-tag:hover,button.jr-tag.on{color:#fff;background:var(--primary);border-color:var(--primary);}
+  .jr-filter{max-width:720px;margin:0 auto 26px;display:flex;align-items:center;gap:10px;font-family:var(--display);color:var(--body);}
+  .jr-filter{scroll-margin-top:96px;}
+  .jr-filter[hidden]{display:none;}
+  .jr-clear{font:inherit;font-size:13px;background:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--body);cursor:pointer;}
+  .jr-more{display:none;}
+  .jr-entry.open .jr-more{display:block;}
+  .jr-entry .jr-more p:first-child{margin-top:12px;}
+  .jr-toggle{margin-top:12px;font-family:var(--display);font-weight:600;font-size:14px;background:none;border:0;padding:0;color:var(--primary);cursor:pointer;}
 
   /* PWA install button in nav */
   .nav-install{background:var(--primary-dark);color:#fff;border:none;border-radius:9px;padding:8px 14px;font-family:var(--display);font-weight:600;font-size:14px;cursor:pointer;letter-spacing:.01em;}
